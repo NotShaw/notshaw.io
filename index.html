@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Boost Meme - Final Boss Trap</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #e339d5;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+  }
+</style>
+</head>
+<body>
+
+<div id="popup">
+  <h1>Maera, Boang ka ba?</h1>
+  <button id="yesBtn" onclick="yesClick()">Yes</button>
+  <button class="noBtn" onmouseover="moveNo(this)">No</button>
+</div>
+
+<script>
+const messages = [
+  "Warning: Clicking No again will notify your nanay!",
+  "Don’t lie. Deep down, you know it’s YES",
+  "Stop being shy, click YES! 💪",
+  "Nice try… but the answer is YES, click YES! 🔥",
+];
+
+function yesClick() {
+  // Navigate to another HTML page
+  window.location.href = "meme.html";
+}
+
+function moveNo(button) {
+  // Random move
+  const maxX = window.innerWidth - button.offsetWidth - 20;
+  const maxY = window.innerHeight - button.offsetHeight - 20;
+  const randomX = Math.floor(Math.random() * maxX);
+  const randomY = Math.floor(Math.random() * maxY);
+  button.style.position = 'absolute';
+  button.style.left = randomX + 'px';
+  button.style.top = randomY + 'px';
+
+  // Change button text
+  const randomTexts = ["Nope!", "LOL click YES!", "Can't escape!", "Try again!", "Not today!"];
+  button.textContent = randomTexts[Math.floor(Math.random() * randomTexts.length)];
+
+  // Multiply button
+  const newBtn = button.cloneNode(true);
+  newBtn.onmouseover = () => moveNo(newBtn);
+  document.getElementById('popup').appendChild(newBtn);
+
+  // Random hype alert
+  const message = messages[Math.floor(Math.random() * messages.length)];
+  alert(message);
+}
+</script>
+
+</body>
+</html>
